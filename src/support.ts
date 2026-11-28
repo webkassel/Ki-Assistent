@@ -21,7 +21,7 @@ export function deriveAnalysis(ticket: Ticket, device?: Device): Analysis {
   `Batteriestand ${device.batteryLevel} % · Status ${device.status === 'online' ? 'online' : device.status === 'warning' ? 'Warnung' : 'offline'}`,
   ...(device.errorCode ? [`Fehlercode ${device.errorCode}`] : []),
   ...(kind === 'billing' ? [`Erfasster Verbrauch ${device.meterUsage ?? 'nicht verfügbar'} kWh · Vorjahr ${device.previousUsage ?? 'nicht verfügbar'} kWh`] : [])
- ] : ['Kein passendes Gerät in den Demo-Backend-Daten gefunden.'];
+ ] : ['Kein passendes Gerät im verbundenen Backend gefunden.'];
  let cause = '', action = '', reply = '';
  if (kind === 'battery') {
   cause = `Der Batteriestand des Thermostats liegt bei ${device?.batteryLevel} %. Der Backend-Fehlercode ${device?.errorCode} weist auf eine niedrige Batteriespannung hin.`;
@@ -34,11 +34,11 @@ export function deriveAnalysis(ticket: Ticket, device?: Device): Analysis {
  } else if (kind === 'billing') {
   const usage=device?.meterUsage, prior=device?.previousUsage;
   const delta=usage && prior ? Math.round((usage-prior)/prior*100) : undefined;
-  cause = usage && prior ? `Der Demo-Zähler erfasst ${usage} kWh gegenüber ${prior} kWh im Vorjahreszeitraum${delta !== undefined ? ` (${delta > 0 ? '+' : ''}${delta} %)` : ''}. Die Abweichung sollte anhand der Ablesezeiträume und Verbrauchsdaten nachvollzogen werden.` : 'Für eine belastbare Einschätzung müssen die Verbrauchsdaten und Ablesezeiträume abgeglichen werden.';
+  cause = usage && prior ? `Der Zähler erfasst ${usage} kWh gegenüber ${prior} kWh im Vorjahreszeitraum${delta !== undefined ? ` (${delta > 0 ? '+' : ''}${delta} %)` : ''}. Die Abweichung sollte anhand der Ablesezeiträume und Verbrauchsdaten nachvollzogen werden.` : 'Für eine belastbare Einschätzung müssen die Verbrauchsdaten und Ablesezeiträume abgeglichen werden.';
   action = 'Verbrauchsstände, Ablesezeiträume und Zuordnung der Zählerdaten durch das zuständige Team überprüfen lassen.';
   reply = `Guten Tag ${ticket.customerName.split(' ')[0]},\n\nvielen Dank für Ihre Nachricht. Wir verstehen, dass die Abweichung in Ihrer Heizkostenabrechnung Fragen aufwirft. Für den Zähler ${device?.deviceId ?? ticket.deviceId} sind ${usage ?? 'keine aktuellen'} kWh erfasst${prior ? ` (Vorjahreszeitraum: ${prior} kWh)` : ''}.\n\nWir veranlassen eine Überprüfung der Verbrauchsdaten, Ablesezeiträume und Zählerzuordnung. Sobald der Abgleich abgeschlossen ist, melden wir uns mit einer Rückmeldung bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Smartrplace Support-Team`;
  } else {
-  cause = 'Die Anfrage lässt sich mit den verfügbaren Demo-Daten noch keiner eindeutigen Ursache zuordnen.';
+  cause = 'Die Anfrage lässt sich mit den verfügbaren Informationen noch keiner eindeutigen Ursache zuordnen.';
   action = 'Anfrage durch einen Mitarbeiter prüfen und bei Bedarf Geräte-ID oder weitere Details erfragen.';
   reply = `Guten Tag ${ticket.customerName.split(' ')[0]},\n\nvielen Dank für Ihre Nachricht. Wir prüfen Ihr Anliegen und gleichen die verfügbaren Gerätedaten ab. Für eine gezielte Prüfung benötigen wir gegebenenfalls noch weitere Angaben.\n\nUnser Support-Team meldet sich schnellstmöglich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Smartrplace Support-Team`;
  }

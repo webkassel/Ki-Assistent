@@ -1,14 +1,12 @@
-﻿# Smartrplace AI Support – Demo
+# Smartrplace AI Support
 
-Eine lokal ausführbare Demo einer KI-gestützten Support-Automation. Die App nutzt fiktive Beispieldaten, Local Storage und eine nachvollziehbare regelbasierte Analyse. Es gibt keinen E-Mail-Versand und keine externen Dienste.
+Webbasierte Support-Übersicht mit Inbox, Geräteanalyse und manuell freizugebenden Antwortentwürfen. Die Oberfläche unterstützt mehrere Unternehmensstandorte: Tickets und Geräte sind jeweils einer Filiale zugeordnet, während Mitarbeitende zwischen einer einzelnen Filiale und der Gesamtansicht wechseln können.
 
 ## Website
 
-Nach dem Push auf `main` baut GitHub Actions die Website und veröffentlicht sie mit GitHub Pages. Die Adresse lautet:
+Die `main`-Branch wird nach jedem Push über GitHub Actions auf GitHub Pages veröffentlicht:
 
-**https://webkassel.github.io/Ki-Assistent/**
-
-Falls GitHub Pages im Repository noch nicht aktiviert ist: Repository **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen. Der erste Workflow-Start veröffentlicht die Website.
+https://webkassel.github.io/Ki-Assistent/
 
 ## Lokal unter Windows starten
 
@@ -20,18 +18,20 @@ Falls GitHub Pages im Repository noch nicht aktiviert ist: Repository **Settings
 
 Produktionsbuild lokal erstellen: `npm run build`.
 
-## Demo-Ablauf
+## Standorte und CRM-Struktur
 
-In der Inbox eine Anfrage öffnen und **KI-Analyse starten** wählen. Die Analyse liest die Nachricht, sucht Gerätedaten anhand der Geräte-ID (mit Kunden-E-Mail als Rückfall) und leitet Diagnose sowie Antwort aus Status, Messwerten, Fehlercode und Anfrageinhalt ab. Antworten können bearbeitet, neu generiert und kopiert werden. **Freigeben** markiert sie als freigegeben; **Als erledigt markieren** schließt den Vorgang. Es wird keine E-Mail versendet.
+Ein Unternehmen verwaltet mehrere Standorte. Jeder Kundenkontakt kann pro Support-Anfrage einem Standort zugeordnet werden; Geräte gehören dauerhaft zu einem Standort. Die Standortauswahl links oben filtert Inbox, Kennzahlen und Anfragen. **Alle Standorte** zeigt die unternehmensweite Übersicht. Beim Anlegen einer Anfrage werden zuerst Standort und danach ein zugehöriges Gerät ausgewählt.
 
-**Neue Anfrage erstellen** fügt einen eigenen Demo-Fall hinzu. Für unbekannte IDs lassen sich die Regeln für eine generische Prüfung nachvollziehen. Die App bietet drei vorbereitete Szenarien.
+## Support-Ablauf
+
+Eine Anfrage öffnen und **KI-Analyse starten** auswählen. Die regelbasierte Analyse gleicht Nachricht, Standort und Gerätedaten ab. Antwortentwürfe können bearbeitet, neu generiert und kopiert werden. **Antwort freigeben** markiert die manuell geprüfte Antwort; **Als erledigt markieren** schließt die Anfrage. Es wird keine E-Mail versendet.
+
+Die enthaltenen Namen, Anfragen und Gerätedaten sind Beispieldaten. Die Daten werden lokal im Browser gespeichert und können über **Lokale Daten zurücksetzen** wiederhergestellt werden.
 
 ## Aufbau
 
-- `src/data.ts`: Demo-Geräte und Support-Anfragen
-- `src/support.ts`: simulierte Backend-Abfrage, regelbasierte Diagnose und Antwortgenerierung
-- `src/App.tsx`: Inbox, Dashboard und Freigabeablauf
+- `src/data.ts`: Standorte, Geräte und Support-Anfragen
+- `src/support.ts`: Backend-Abfrage, Diagnose und Antwortgenerierung
+- `src/App.tsx`: Dashboard, Standortfilter, Inbox und Freigabeablauf
 - `src/styles.css`: responsive Oberfläche
-- `.github/workflows/deploy.yml`: automatischer GitHub Pages Build und Deploy
-
-Die Demo-Daten werden lokal im Browser gespeichert und über **Demo zurücksetzen** wiederhergestellt.
+- `.github/workflows/deploy.yml`: automatischer GitHub-Pages-Build und Deploy
